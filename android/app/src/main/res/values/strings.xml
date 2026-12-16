@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حرّاف</string>
+    <string name="service_description">وقتی یک فیلد متنی باز است، دکمه‌ی میکروفون را نشان می‌دهد و متن گفته‌شده را در همان فیلد می‌نویسد. روی فیلدهای رمز فعال نمی‌شود.</string>
+
+    <string name="button_idle">شروع ضبط صدا</string>
+    <string name="button_recording">پایان ضبط</string>
+    <string name="button_processing">در حال پردازش</string>
+
+    <string name="notification_channel">ضبط صدا</string>
+    <string name="notification_text">در حال ضبط صدا</string>
+
+    <string name="toast_need_mic">اول اجازه‌ی میکروفون را بدهید</string>
+    <string name="toast_record_failed">ضبط شروع نشد</string>
+    <string name="toast_too_short">خیلی کوتاه بود، دوباره بگویید</string>
+    <string name="toast_silence">صدایی ضبط نشد</string>
+    <string name="toast_copied">متن کپی شد، آن را در فیلد بچسبانید</string>
+    <string name="toast_insert_failed">متن درج نشد</string>
+
+    <string name="status_service_on">✓ سرویس دسترسی‌پذیری روشن است</string>
+    <string name="status_service_off">✗ سرویس دسترسی‌پذیری خاموش است</string>
+    <string name="status_mic_on">✓ اجازه‌ی میکروفون داده شده</string>
+    <string name="status_mic_off">✗ اجازه‌ی میکروفون داده نشده</string>
+    <string name="open_accessibility">تنظیمات دسترسی‌پذیری</string>
+    <string name="open_app_info">اطلاعات برنامه</string>
+    <string name="grant_mic">اجازه‌ی میکروفون</string>
+    <string name="restricted_hint">اگر گزینه‌ی سرویس خاکستری بود: «اطلاعات برنامه» را باز کنید، از منوی سه‌نقطه «Allow restricted settings» را بزنید و دوباره امتحان کنید.</string>
+
+    <string name="record_title">روش ضبط</string>
+    <string name="record_direct">۱. مستقیم در سرویس</string>
+    <string name="record_foreground">۲. سرویس پیش‌زمینه</string>
+    <string name="record_activity">۳. صفحه‌ی نامرئی</string>
+
+    <string name="insert_title">روش درج متن</string>
+    <string name="insert_auto">خودکار (به ترتیب)</string>
+    <string name="insert_input_method">۱. اتصال ورودی (اندروید ۱۳+)</string>
+    <string name="insert_set_text">۲. جایگزینی متن</string>
+    <string name="insert_paste">۳. چسباندن</string>
+    <string name="insert_copy">۴. فقط کپی</string>
+
+    <string name="fields_title">فیلدهای آزمایش</string>
+    <string name="field_single">یک‌خطی</string>
+    <string name="field_multi">چندخطی</string>
+    <string name="field_password">رمز (دکمه نباید ظاهر شود)</string>
+
+    <string name="play_last">پخش آخرین ضبط</string>
+    <string name="no_recording">هنوز چیزی ضبط نشده</string>
+    <string name="log_title">گزارش</string>
+    <string name="copy_log">کپی گزارش</string>
+    <string name="clear_log">پاک کردن</string>
+</resources>
