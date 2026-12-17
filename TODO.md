@@ -12,6 +12,8 @@ Small open items. The phases themselves are in [PLAN.md](PLAN.md).
 
 ## Later
 
+- [ ] Remove harraf.varaqa.ir from the server once no tester uses a build before 0.2.1
+
 - [x] Xiaomi guide in the app: detect the brand, show its own steps for accessibility access, and open the Autostart page with a button
 - [x] Guide for "Restricted setting", which blocks accessibility access for an app installed from Telegram
 - [ ] Try both guides on a phone that has never had Dikte, installing from Telegram
