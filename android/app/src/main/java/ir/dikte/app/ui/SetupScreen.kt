@@ -51,10 +51,10 @@ class SetupActions(
 )
 
 private val Colors = lightColorScheme(
-    primary = Color(0xFF0F766E),
+    primary = Color(0xFFC2410C),
     background = Color.White,
     surface = Color.White,
-    surfaceVariant = Color(0xFFF1F5F4),
+    surfaceVariant = Color(0xFFFFF4ED),
 )
 
 /** One card per step. Only the current step is open. */

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The background of design/icon-source.png. -->
+    <color name="ic_launcher_background">#F95C03</color>
+    <!-- Darker, so that white text on it is easy to read. -->
+    <color name="accent">#C2410C</color>
+</resources>

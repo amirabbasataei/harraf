@@ -13,10 +13,11 @@ import ir.dikte.app.R
 /** The microphone button drawn over other apps, with a cancel button beside it. Use from the main thread. */
 class FloatingButton(private val service: AccessibilityService, onTap: () -> Unit, onCancel: () -> Unit) {
     enum class Look(val color: Int, val icon: Int, val description: Int, val cancellable: Boolean) {
-        IDLE(0xFF0F766E.toInt(), R.drawable.ic_mic, R.string.button_idle, false),
-        RECORDING(0xFFDC2626.toInt(), R.drawable.ic_stop, R.string.button_recording, true),
+        IDLE(0xFFF95C03.toInt(), R.drawable.ic_mic, R.string.button_idle, false),
+        RECORDING(0xFFB91C1C.toInt(), R.drawable.ic_stop, R.string.button_recording, true),
         PROCESSING(0xFF6B7280.toInt(), R.drawable.ic_mic, R.string.button_processing, true),
-        ERROR(0xFFB45309.toInt(), R.drawable.ic_error, R.string.button_error, false),
+        // Dark grey: amber or red would look like the orange idle button or recording.
+        ERROR(0xFF1F2937.toInt(), R.drawable.ic_error, R.string.button_error, false),
     }
 
     private val windows = service.getSystemService(WindowManager::class.java)
