@@ -6,7 +6,7 @@ A Persian voice-typing app for Android. When a text field is focused in any app,
 - **Users:** in Iran
 - **Distribution:** Cafe Bazaar only
 - **Speech-to-text (STT):** ElevenLabs `scribe_v2`, through AvalAI (an Iranian reseller paid in toman)
-- **Status:** Phase 0 passed on one phone. Phase 1 is next.
+- **Status:** Phase 0 passed on one phone. Phase 1 is built and unit tested; it still has to be tried on a phone and by testers.
 
 ## Guiding rules
 
@@ -33,7 +33,7 @@ The gateway owns a small interface, and each provider is one class that implemen
 
 ```kotlin
 interface TranscriptionProvider {
-    suspend fun transcribe(audio: AudioInput, options: TranscribeOptions): Transcript
+    suspend fun transcribe(audio: AudioInput): Transcript
 }
 
 data class Transcript(val text: String, val audioSeconds: Double)
@@ -53,7 +53,7 @@ Authorization: Bearer <token>
 Content-Type: multipart/form-data     (field: file)
 
 200 { "text": "...", "audio_seconds": 7.4 }
-4xx/5xx { "error": "quota_exceeded" | "audio_too_long" | "no_speech" | "unauthorized" | "provider_unavailable" }
+4xx/5xx { "error": "quota_exceeded" | "audio_too_long" | "no_speech" | "unauthorized" | "invalid_request" | "provider_unavailable" }
 ```
 
 ### Technology

@@ -2,15 +2,16 @@ package ir.harraf.app.transcription
 
 import java.io.File
 
-/** Turns recorded audio into text. Blocks, so call it off the main thread. */
+/** Turns recorded audio into text. */
 interface Transcriber {
+    /** Blocks, so call it off the main thread. Throws [TranscriptionException] on failure. */
     fun transcribe(audio: File): String
+
+    /** Makes a running [transcribe] fail at once. May be called from any thread. */
+    fun cancel()
 }
 
-/** Phase 0 stand-in. Phase 1 replaces it with the gateway client. */
-class FakeTranscriber : Transcriber {
-    override fun transcribe(audio: File): String {
-        Thread.sleep(600)
-        return "سلام، این یک متن آزمایشی است."
-    }
-}
+enum class FailureReason { UNREACHABLE, UNAUTHORIZED, NO_SPEECH, AUDIO_TOO_LONG, QUOTA_EXCEEDED, SERVER_ERROR }
+
+/** Has no message or cause on purpose: those can quote the server's reply, and so the user's text. */
+class TranscriptionException(val reason: FailureReason) : Exception(reason.name)

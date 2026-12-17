@@ -9,6 +9,7 @@ import android.os.SystemClock
 import java.io.File
 
 data class Recording(
+    /** The caller deletes it as soon as it is no longer needed. */
     val file: File,
     val durationMs: Long,
     /** 0 to 32767. Zero means Android delivered silence, which is how blocked background recording looks. */
@@ -21,6 +22,7 @@ data class Recording(
 class Recorder(private val context: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private var recorder: MediaRecorder? = null
+    private var file: File? = null
     private var startedAt = 0L
     private var peak = 0
     private var silenced = false
@@ -41,6 +43,8 @@ class Recorder(private val context: Context) {
             @Suppress("DEPRECATION")
             MediaRecorder()
         }
+        // A new file each time: a cancelled clip may still be uploading.
+        val output = File.createTempFile(PREFIX, ".m4a", context.cacheDir)
         try {
             new.setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
             new.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
@@ -48,14 +52,16 @@ class Recorder(private val context: Context) {
             new.setAudioChannels(1)
             new.setAudioSamplingRate(16_000)
             new.setAudioEncodingBitRate(32_000)
-            new.setOutputFile(lastRecording(context).path)
+            new.setOutputFile(output.path)
             new.prepare()
             new.start()
         } catch (e: Exception) {
             new.release()
+            output.delete()
             throw e
         }
         recorder = new
+        file = output
         startedAt = SystemClock.elapsedRealtime()
         peak = 0
         silenced = false
@@ -65,16 +71,17 @@ class Recorder(private val context: Context) {
     /** Returns null when the recording was too short to contain anything. */
     fun stop(): Recording? {
         val current = recorder ?: return null
+        val output = file ?: return null
         handler.removeCallbacks(poll)
         sample()
         recorder = null
         val duration = SystemClock.elapsedRealtime() - startedAt
         return try {
             current.stop()
-            Recording(lastRecording(context), duration, peak, silenced)
+            Recording(output, duration, peak, silenced)
         } catch (_: RuntimeException) {
             // MediaRecorder throws when it is stopped before any audio arrived.
-            lastRecording(context).delete()
+            output.delete()
             null
         } finally {
             current.release()
@@ -91,8 +98,12 @@ class Recorder(private val context: Context) {
         }
     }
 
-    companion object {
-        /** Overwritten by each recording. Kept only so the test screen can play it back. */
-        fun lastRecording(context: Context) = File(context.cacheDir, "last_recording.m4a")
+    /** Removes clips left behind when the app was killed. */
+    fun deleteLeftovers() {
+        context.cacheDir.listFiles { file -> file.name.startsWith(PREFIX) }?.forEach { it.delete() }
+    }
+
+    private companion object {
+        const val PREFIX = "recording"
     }
 }

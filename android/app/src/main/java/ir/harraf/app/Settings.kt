@@ -4,10 +4,15 @@ import android.content.Context
 import ir.harraf.app.audio.RecordMode
 import ir.harraf.app.insertion.InsertMethod
 
-/** Phase 0 test switches. */
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
+    /** The tester's own code for the gateway. Empty until the setup screen has asked for it. */
+    var accessToken: String
+        get() = prefs.getString("token", null).orEmpty()
+        set(value) = prefs.edit().putString("token", value.trim()).apply()
+
+    /** Diagnostics only, like [insertMethod]. */
     var recordMode: RecordMode
         get() = RecordMode.entries.find { it.name == prefs.getString("record", null) } ?: RecordMode.DIRECT
         set(value) = prefs.edit().putString("record", value.name).apply()

@@ -7,24 +7,55 @@
     <string name="button_recording">پایان ضبط</string>
     <string name="button_processing">در حال پردازش</string>
 
+    <string name="button_error">خطا، دوباره ضبط کنید</string>
+    <string name="button_cancel">لغو</string>
+
     <string name="notification_channel">ضبط صدا</string>
     <string name="notification_text">در حال ضبط صدا</string>
 
     <string name="toast_need_mic">اول اجازه‌ی میکروفون را بدهید</string>
     <string name="toast_record_failed">ضبط شروع نشد</string>
     <string name="toast_too_short">خیلی کوتاه بود، دوباره بگویید</string>
-    <string name="toast_silence">صدایی ضبط نشد</string>
+    <string name="toast_silence">صدای حرف‌زدن شنیده نشد، دوباره بگویید</string>
+    <string name="toast_need_code">اول کد دسترسی را وارد کنید</string>
+    <string name="toast_no_internet">اینترنت وصل نیست</string>
+    <string name="toast_unreachable">به سرور وصل نشد. اینترنت را بررسی کنید و دوباره بگویید</string>
+    <string name="toast_unauthorized">کد دسترسی پذیرفته نشد. آن را در برنامه‌ی حرّاف عوض کنید</string>
+    <string name="toast_too_long">ضبط خیلی طولانی بود، کوتاه‌تر بگویید</string>
+    <string name="toast_quota">سهم امروز شما تمام شد. فردا دوباره امتحان کنید</string>
+    <string name="toast_server_error">سرور مشکلی دارد. کمی بعد دوباره امتحان کنید</string>
     <string name="toast_copied">متن کپی شد، آن را در فیلد بچسبانید</string>
     <string name="toast_insert_failed">متن درج نشد</string>
 
-    <string name="status_service_on">✓ سرویس دسترسی‌پذیری روشن است</string>
-    <string name="status_service_off">✗ سرویس دسترسی‌پذیری خاموش است</string>
-    <string name="status_mic_on">✓ اجازه‌ی میکروفون داده شده</string>
-    <string name="status_mic_off">✗ اجازه‌ی میکروفون داده نشده</string>
-    <string name="open_accessibility">تنظیمات دسترسی‌پذیری</string>
+
+    <string name="setup_intro">با حرّاف در هر برنامه‌ای به‌جای تایپ‌کردن حرف بزنید. این سه قدم را یک بار انجام دهید.</string>
+    <string name="step_open">%1$s</string>
+    <string name="step_done">✓ %1$s</string>
+    <string name="change">تغییر</string>
+    <string name="open_accessibility">باز کردن تنظیمات</string>
     <string name="open_app_info">اطلاعات برنامه</string>
-    <string name="grant_mic">اجازه‌ی میکروفون</string>
-    <string name="restricted_hint">اگر گزینه‌ی سرویس خاکستری بود: «اطلاعات برنامه» را باز کنید، از منوی سه‌نقطه «Allow restricted settings» را بزنید و دوباره امتحان کنید.</string>
+    <string name="open_diagnostics">ابزار عیب‌یابی</string>
+
+    <string name="step_mic">۱. اجازه‌ی میکروفون</string>
+    <string name="mic_text">صدا فقط وقتی ضبط می‌شود که خودتان دکمه‌ی میکروفون را بزنید.</string>
+    <string name="mic_button">اجازه می‌دهم</string>
+    <string name="mic_blocked">اگر پنجره‌ی اجازه باز نشد، «اطلاعات برنامه» را بزنید و میکروفون را از بخش مجوزها (Permissions) روشن کنید.</string>
+
+    <string name="step_code">۲. کد دسترسی</string>
+    <string name="code_text">کدی را که برایتان فرستاده شده اینجا بچسبانید.</string>
+    <string name="code_label">کد دسترسی</string>
+    <string name="code_button">ذخیره</string>
+
+    <string name="step_service">۳. روشن‌کردن حرّاف</string>
+    <string name="service_why">حرّاف با «دسترسی‌پذیری» (Accessibility) اندروید می‌فهمد کجا مشغول نوشتن هستید، دکمه‌ی میکروفون را کنار کیبورد نشان می‌دهد و متن را همان‌جا می‌نویسد.</string>
+    <string name="service_privacy">• نوشته‌های داخل کادر فقط برای درج درست متن، روی خود گوشی خوانده می‌شوند و جایی فرستاده نمی‌شوند.\n• صدای ضبط‌شده برای تبدیل به متن به سرور حرّاف و از آنجا به سرویس تشخیص گفتار فرستاده می‌شود. حرّاف صدا و متن را نگه نمی‌دارد.\n• روی کادرهای رمز، دکمه نشان داده نمی‌شود.</string>
+    <string name="service_how">در صفحه‌ای که باز می‌شود «حرّاف» را پیدا کنید (شاید داخل «برنامه‌های بارگیری‌شده» یا «Downloaded apps» باشد)، روشنش کنید و اجازه بدهید. بعد به همین صفحه برگردید.</string>
+    <string name="restricted_hint">اگر گزینه خاکستری بود یا پیام «Restricted setting» آمد: «اطلاعات برنامه» را باز کنید، از منوی سه‌نقطه‌ی بالا «Allow restricted settings» را بزنید و دوباره امتحان کنید.</string>
+
+    <string name="step_try">امتحان کنید</string>
+    <string name="try_text">روی کادر زیر بزنید تا کیبورد باز شود. دکمه‌ی میکروفون را بزنید، یک جمله بگویید و دوباره همان دکمه را بزنید. برای لغو، × را بزنید.</string>
+    <string name="try_hint">متن شما اینجا نوشته می‌شود</string>
+    <string name="try_next">اگر درست نوشته شد، حرّاف در تلگرام، واتساپ و بقیه‌ی برنامه‌ها هم آماده است.</string>
 
     <string name="record_title">روش ضبط</string>
     <string name="record_direct">۱. مستقیم در سرویس</string>
@@ -43,8 +74,6 @@
     <string name="field_multi">چندخطی</string>
     <string name="field_password">رمز (دکمه نباید ظاهر شود)</string>
 
-    <string name="play_last">پخش آخرین ضبط</string>
-    <string name="no_recording">هنوز چیزی ضبط نشده</string>
     <string name="log_title">گزارش</string>
     <string name="copy_log">کپی گزارش</string>
     <string name="clear_log">پاک کردن</string>
