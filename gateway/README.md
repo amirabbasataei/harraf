@@ -27,9 +27,24 @@ curl http://127.0.0.1:8080/health
 curl -H "Authorization: Bearer <code>" -F file=@clip.m4a http://127.0.0.1:8080/v1/transcribe
 ```
 
+## Run it on the server
+
+It runs in Docker behind nginx, which handles HTTPS. `.env` holds `AVALAI_API_KEY`, `ACCESS_TOKENS` and `DAILY_SECONDS_PER_USER`, and exists only on the server.
+
+To update, build here and copy two things to `/opt/harraf/build` on the server: `build/install/harraf-gateway/lib` and `deploy/Dockerfile`, with the same paths.
+
+```sh
+./gradlew test installDist
+# then on the server:
+cd /opt/harraf/build && docker build -f deploy/Dockerfile -t harraf-gateway:current .
+cd /opt/harraf && docker compose up -d
+```
+
+`deploy/compose.yml` belongs at `/opt/harraf/compose.yml`. After changing `.env`, for example to add a tester, run `docker compose up -d` again. See what was used with `docker compose exec app cat /data/usage.csv`.
+
 ## What it keeps
 
-One line per transcription in `data/usage.csv`: time, tester, audio seconds, provider, model, outcome and response time. Audio and text are never stored or logged. The daily limit is counted from this file and starts again at midnight in Tehran.
+One line per transcription in `data/usage.csv` (the `usage` volume on the server): time, tester, audio seconds, provider, model, outcome and response time. Audio and text are never stored or logged. The daily limit is counted from this file and starts again at midnight in Tehran.
 
 ## Adding a provider
 

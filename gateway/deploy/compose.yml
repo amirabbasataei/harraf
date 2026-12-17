@@ -1,0 +1,24 @@
+# /opt/harraf/compose.yml on the server. The key and the access codes are in .env beside it.
+name: harraf
+
+services:
+  app:
+    image: harraf-gateway:current
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:14000:8080"   # Only nginx is public: Docker bypasses the firewall.
+    volumes:
+      - usage:/data
+    # The server is shared with other projects.
+    mem_limit: 384m
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+volumes:
+  usage:

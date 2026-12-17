@@ -6,7 +6,7 @@ A Persian voice-typing app for Android. When a text field is focused in any app,
 - **Users:** in Iran
 - **Distribution:** Cafe Bazaar only
 - **Speech-to-text (STT):** ElevenLabs `scribe_v2`, through AvalAI (an Iranian reseller paid in toman)
-- **Status:** Phase 0 passed. Phase 1 works on two phones with the gateway on the developer's Mac. Next: a server inside Iran, then a week with five testers.
+- **Status:** Phase 0 passed. Phase 1 works on two phones, and the gateway is deployed with HTTPS. Next: a week with five testers.
 
 ## Guiding rules
 
