@@ -2,6 +2,7 @@ package ir.harraf.app.ui
 
 import android.Manifest
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -63,15 +64,31 @@ class MainActivity : ComponentActivity() {
                 status = readStatus()
             },
             openAccessibility = { startActivity(Intent(ACTION_ACCESSIBILITY_SETTINGS)) },
-            openAppInfo = {
-                startActivity(Intent(ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
-            },
+            openAppInfo = ::openAppInfo,
             openDiagnostics = { startActivity(Intent(this, DiagnosticsActivity::class.java)) },
+            openAutostart = ::openXiaomiAutostart,
         )
-        // Android 13 blocks accessibility access for apps installed from a file until the user allows it.
-        val mayBeRestricted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        setContent { SetupScreen(status, micBlocked, mayBeRestricted, actions) }
+        val device = Device.of(Build.VERSION.SDK_INT, Build.MANUFACTURER)
+        setContent { SetupScreen(status, micBlocked, device, actions) }
     }
+
+    /** The page is not part of Android and has moved between versions, so fall back to the app's page. */
+    private fun openXiaomiAutostart() {
+        val autostart = Intent().setClassName(
+            "com.miui.securitycenter",
+            "com.miui.permcenter.autostart.AutoStartManagementActivity",
+        )
+        try {
+            startActivity(autostart)
+        } catch (_: ActivityNotFoundException) {
+            openAppInfo()
+        } catch (_: SecurityException) {
+            openAppInfo()
+        }
+    }
+
+    private fun openAppInfo() =
+        startActivity(Intent(ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
 
     private fun readStatus() = SetupStatus(
         micGranted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED,

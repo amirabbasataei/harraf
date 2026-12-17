@@ -47,6 +47,7 @@ class SetupActions(
     val openAccessibility: () -> Unit,
     val openAppInfo: () -> Unit,
     val openDiagnostics: () -> Unit,
+    val openAutostart: () -> Unit,
 )
 
 private val Colors = lightColorScheme(
@@ -58,7 +59,7 @@ private val Colors = lightColorScheme(
 
 /** One card per step. Only the current step is open. */
 @Composable
-fun SetupScreen(status: SetupStatus, micBlocked: Boolean, mayBeRestricted: Boolean, actions: SetupActions) {
+fun SetupScreen(status: SetupStatus, micBlocked: Boolean, device: Device, actions: SetupActions) {
     MaterialTheme(colorScheme = Colors) {
         // The app is in Persian whatever the phone's language is.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -77,9 +78,10 @@ fun SetupScreen(status: SetupStatus, micBlocked: Boolean, mayBeRestricted: Boole
                         CodeStep(actions)
                     }
                     StepCard(SetupStep.SERVICE, R.string.step_service, status) {
-                        ServiceStep(mayBeRestricted, actions)
+                        ServiceStep(device, actions)
                     }
                     StepCard(SetupStep.TRY, R.string.step_try, status) { TryStep() }
+                    if (device.xiaomi && status.current == SetupStep.TRY) XiaomiCard(actions)
 
                     TextButton(onClick = actions.openDiagnostics) { Text(stringResource(R.string.open_diagnostics)) }
                 }
@@ -156,14 +158,40 @@ private fun CodeStep(actions: SetupActions) {
 }
 
 @Composable
-private fun ServiceStep(mayBeRestricted: Boolean, actions: SetupActions) {
+private fun ServiceStep(device: Device, actions: SetupActions) {
+    // Only true after a visit to the settings that did not switch the service on.
+    var tried by rememberSaveable { mutableStateOf(false) }
     Text(stringResource(R.string.service_why))
     Text(stringResource(R.string.service_privacy))
-    Text(stringResource(R.string.service_how))
-    Button(onClick = actions.openAccessibility) { Text(stringResource(R.string.open_accessibility)) }
-    if (mayBeRestricted) {
-        Text(stringResource(R.string.restricted_hint))
+    Text(stringResource(if (device.xiaomi) R.string.service_how_xiaomi else R.string.service_how))
+    Button(onClick = {
+        tried = true
+        actions.openAccessibility()
+    }) { Text(stringResource(R.string.open_accessibility)) }
+    if (tried && device.mayBeRestricted) {
+        Text(stringResource(R.string.restricted_title), fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.restricted_steps))
         OutlinedButton(onClick = actions.openAppInfo) { Text(stringResource(R.string.open_app_info)) }
+    }
+}
+
+/** Without these, Xiaomi phones stop the service after a while. */
+@Composable
+private fun XiaomiCard(actions: SetupActions) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.xiaomi_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.xiaomi_autostart))
+            OutlinedButton(onClick = actions.openAutostart) { Text(stringResource(R.string.xiaomi_autostart_button)) }
+            Text(stringResource(R.string.xiaomi_battery))
+            OutlinedButton(onClick = actions.openAppInfo) { Text(stringResource(R.string.open_app_info)) }
+        }
     }
 }
 

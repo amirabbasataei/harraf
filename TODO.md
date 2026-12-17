@@ -12,5 +12,7 @@ Small open items. The phases themselves are in [PLAN.md](PLAN.md).
 
 ## Later
 
-- [ ] Xiaomi guide in the app: detect the brand, show its own steps for accessibility access, and open the Autostart page with a button
+- [x] Xiaomi guide in the app: detect the brand, show its own steps for accessibility access, and open the Autostart page with a button
+- [x] Guide for "Restricted setting", which blocks accessibility access for an app installed from Telegram
+- [ ] Try both guides on a phone that has never had Harraf, installing from Telegram
 - [ ] Check that the service is still running on the Xiaomi after a day without opening Harraf

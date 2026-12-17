@@ -11,4 +11,11 @@ class SetupStatusTest {
         assertEquals(SetupStep.SERVICE, SetupStatus(true, true, false).current)
         assertEquals(SetupStep.TRY, SetupStatus(true, true, true).current)
     }
+
+    @Test
+    fun `phones that need their own steps`() {
+        assertEquals(Device(mayBeRestricted = true, xiaomi = true), Device.of(35, "Xiaomi"))
+        assertEquals(Device(mayBeRestricted = true, xiaomi = true), Device.of(35, "XIAOMI"))
+        assertEquals(Device(mayBeRestricted = false, xiaomi = false), Device.of(32, "motorola"))
+    }
 }
