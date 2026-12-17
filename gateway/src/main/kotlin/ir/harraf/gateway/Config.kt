@@ -43,7 +43,9 @@ data class Config(
             val pairs = value.split(',').map { it.trim() }.filter { it.isNotEmpty() }.map { entry ->
                 val name = entry.substringBefore(':').trim()
                 val code = entry.substringAfter(':', "").trim()
-                require(name.matches(Regex("[A-Za-z0-9_-]+"))) { "ACCESS_TOKENS: every entry must look like name:code" }
+                require(':' in entry && name.matches(Regex("[A-Za-z0-9_-]+"))) {
+                    "ACCESS_TOKENS: every entry must look like name:code, for example ali:0123456789abcdef"
+                }
                 require(code.length >= 12) { "ACCESS_TOKENS: the code for $name must have at least 12 characters" }
                 code to name
             }

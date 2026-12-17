@@ -6,7 +6,7 @@ A Persian voice-typing app for Android. When a text field is focused in any app,
 - **Users:** in Iran
 - **Distribution:** Cafe Bazaar only
 - **Speech-to-text (STT):** ElevenLabs `scribe_v2`, through AvalAI (an Iranian reseller paid in toman)
-- **Status:** Phase 0 passed on one phone. Phase 1 is built and unit tested; it still has to be tried on a phone and by testers.
+- **Status:** Phase 0 passed. Phase 1 works on two phones with the gateway on the developer's Mac. Next: a server inside Iran, then a week with five testers.
 
 ## Guiding rules
 
@@ -97,7 +97,7 @@ Android 14+ blocks starting a microphone foreground service from the background,
 - The recording contains real audio, not silence
 - The button never appears on password fields
 
-**Result (17 December 2026):** passed on a Motorola Edge 20 Pro, Android 13. Recording directly inside the accessibility service works over other apps, and text went in through the accessibility input method API every time. **Still open:** Android 14 or later, and a Xiaomi or Samsung. Check these before the private beta.
+**Result (17 December 2026):** passed on a Motorola Edge 20 Pro, Android 13. Recording directly inside the accessibility service works over other apps, and text went in through the accessibility input method API every time. Phase 1 then worked on a Xiaomi Poco M6, Android 15, which covers the remaining phones.
 
 **If it fails there:** build a Persian voice keyboard (IME) instead. The gateway and recording code still apply.
 
@@ -133,6 +133,8 @@ The full loop with real speech recognition, used daily by you and a few friends.
 **Notes**
 - **No server is needed for development.** The gateway runs on the developer's Mac, and `adb reverse tcp:8080 tcp:8080` lets the phone reach it over USB. Cleartext traffic to localhost is allowed in debug builds only.
 - Friends can only test once the gateway is on a small server inside Iran, with a domain and HTTPS.
+- First eight dictations on two phones, 3 to 17 seconds long: AvalAI answered in 0.8 to 2.2 s, 1.5 s on average. This leaves out the upload from the phone, which went over USB; mobile data is still to be measured.
+- Setup was hard on the Xiaomi: installing over USB was blocked by default, and the accessibility page was hard to find. Testers with a Xiaomi need their own instructions.
 - AvalAI's sign-up credit (up to 200,000 toman) lasts 7 days.
 - First test, one 10-second clip of casual Persian with English words: `scribe_v2` got every word right in 1.4 s. `groq.whisper-large-v3-turbo` took 0.8 s with two wrong words and no punctuation, at about a fifth of the price. `gpt-transcribe` is documented but was rejected by the endpoint.
 
@@ -205,7 +207,7 @@ The full loop with real speech recognition, used daily by you and a few friends.
 - Store listing, screenshots and a short demo video
 - Gateway monitoring and alerts
 
-**Pricing input:** `scribe_v2` costs $0.000062 per second, about 1,100 toman a minute at 293,500 toman to the dollar. Someone dictating 5 minutes a day costs about 165,000 toman a month. The cost follows the dollar, so prices must be easy to change on the server.
+**Pricing input:** `scribe_v2` costs $0.000062 per second, about 1,100 toman a minute at 293,500 toman to the dollar. The first real charges matched this price, not the higher one in AvalAI's documentation ($0.00009722); check again before setting prices. Someone dictating 5 minutes a day costs about 165,000 toman a month. The cost follows the dollar, so prices must be easy to change on the server.
 
 **Exit criteria**
 - Approved and live on Bazaar
@@ -248,4 +250,3 @@ Pick by user demand, one at a time. Suggested order:
 
 **Before sharing with friends**
 - A small server inside Iran, with a domain and HTTPS
-- A phone with Android 14 or later, ideally a Xiaomi or Samsung

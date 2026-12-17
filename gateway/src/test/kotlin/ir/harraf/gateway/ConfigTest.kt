@@ -3,8 +3,10 @@ package ir.harraf.gateway
 import kotlin.io.path.createTempFile
 import kotlin.io.path.writeText
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 
 class ConfigTest {
     private val valid = mapOf("AVALAI_API_KEY" to "key", "ACCESS_TOKENS" to "ali:aaaaaaaaaaaa, sara:bbbbbbbbbbbb")
@@ -28,6 +30,13 @@ class ConfigTest {
         rejects("ACCESS_TOKENS" to "ali:aaaaaaaaaaaa,sara:aaaaaaaaaaaa")
         rejects("ACCESS_TOKENS" to "ali:aaaaaaaaaaaa,ali:bbbbbbbbbbbb")
         rejects("PORT" to "web")
+    }
+
+    @Test
+    fun `a code without a name is explained, not printed`() {
+        val error = assertFailsWith<IllegalArgumentException> { Config.from(valid + ("ACCESS_TOKENS" to "44ca1d2d")) }
+        assertContains(error.message!!, "name:code")
+        assertFalse("44ca1d2d" in error.message!!)
     }
 
     @Test
