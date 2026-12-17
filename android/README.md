@@ -1,4 +1,4 @@
-# Harraf for Android
+# Dikte for Android
 
 Phase 1 of [PLAN.md](../PLAN.md): dictation in any app, through our own [gateway](../gateway/README.md).
 
@@ -11,7 +11,7 @@ $env:JAVA_HOME = 'C:\Android\jdk\jdk-17.0.21.1+2'
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. By default it talks to a gateway on `127.0.0.1:8080`, which the phone reaches through `adb reverse tcp:8080 tcp:8080`. For testers, add `-Pharraf.gatewayUrl=https://...`; plain HTTP works only for `127.0.0.1`, and only in debug builds.
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. By default it talks to a gateway on `127.0.0.1:8080`, which the phone reaches through `adb reverse tcp:8080 tcp:8080`. For testers, add `-Pdikte.gatewayUrl=https://...`; plain HTTP works only for `127.0.0.1`, and only in debug builds.
 
 On a computer with little memory, add `--no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process`.
 
@@ -31,7 +31,7 @@ Test each app with record method 1 and automatic insertion. If recording is sile
 
 | Phone and Android version | App | Button appears | Record method and peak | Insert method | Notes |
 |---|---|---|---|---|---|
-| | Harraf test fields | | | | |
+| | Dikte test fields | | | | |
 | | Telegram | | | | |
 | | WhatsApp | | | | |
 | | Chrome | | | | |

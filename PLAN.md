@@ -1,6 +1,6 @@
-# Harraf: Development Plan
+# Dikte (دیکته): Development Plan
 
-A Persian voice-typing app for Android. When a text field is focused in any app, a floating button appears. The user taps it, speaks, taps again, and the text is inserted into the field.
+A Persian voice-typing app for Android, named Dikte (دیکته, "dictation"). It was called Harraf until December 2026; the gateway and the server still use that name inside. When a text field is focused in any app, a floating button appears. The user taps it, speaks, taps again, and the text is inserted into the field.
 
 - **Platform:** Android, native Kotlin
 - **Users:** in Iran

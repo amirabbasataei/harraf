@@ -1,4 +1,6 @@
-# Harraf gateway
+# Dikte gateway
+
+Its code, Docker image and server folder still use the app's first name, Harraf.
 
 The small server between the app and the speech-to-text provider. The API contract is in [PLAN.md](../PLAN.md).
 

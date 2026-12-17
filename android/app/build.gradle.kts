@@ -5,20 +5,20 @@ plugins {
 }
 
 // The default is the developer's own computer, reached with "adb reverse tcp:8080 tcp:8080".
-// Builds for testers need -Pharraf.gatewayUrl=https://...
-val gatewayUrl = providers.gradleProperty("harraf.gatewayUrl").getOrElse("http://127.0.0.1:8080")
+// Builds for testers need -Pdikte.gatewayUrl=https://...
+val gatewayUrl = providers.gradleProperty("dikte.gatewayUrl").getOrElse("http://127.0.0.1:8080")
 
 android {
-    namespace = "ir.harraf.app"
+    namespace = "ir.dikte.app"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "ir.harraf.app"
+        applicationId = "ir.dikte.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.1.2"
+        versionCode = 5
+        versionName = "0.2.0"
         buildConfigField("String", "GATEWAY_URL", "\"$gatewayUrl\"")
     }
 

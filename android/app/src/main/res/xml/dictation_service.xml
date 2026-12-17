@@ -8,5 +8,5 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/service_description"
     android:notificationTimeout="100"
-    android:settingsActivity="ir.harraf.app.ui.MainActivity"
+    android:settingsActivity="ir.dikte.app.ui.MainActivity"
     tools:targetApi="33" />
