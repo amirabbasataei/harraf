@@ -5,7 +5,8 @@ A Persian voice-typing app for Android. When a text field is focused in any app,
 - **Platform:** Android, native Kotlin
 - **Users:** in Iran
 - **Distribution:** Cafe Bazaar only
-- **Speech-to-text (STT):** ElevenLabs during development, likely Setaresh at launch
+- **Speech-to-text (STT):** ElevenLabs `scribe_v2`, through AvalAI (an Iranian reseller paid in toman)
+- **Status:** Phase 0 passed on one phone. Phase 1 is next.
 
 ## Guiding rules
 
@@ -20,8 +21,8 @@ Android app                          Gateway (our server)              STT provi
 -----------                          --------------------              ------------
 AccessibilityService                 POST /v1/transcribe
   - detect focused text field          - auth, limits
-  - show floating button     audio     - TranscriptionProvider  ---->  ElevenLabs
-  - record audio           -------->       (chosen by config)          Setaresh
+  - show floating button     audio     - TranscriptionProvider  ---->  AvalAI
+  - record audio           -------->       (chosen by config)          others
   - insert text            <--------   - Persian text cleanup          ...
                              text
 ```
@@ -38,10 +39,10 @@ interface TranscriptionProvider {
 data class Transcript(val text: String, val audioSeconds: Double)
 ```
 
-- The active provider is set by configuration: `STT_PROVIDER=elevenlabs` or `STT_PROVIDER=setaresh`.
+- The active provider and model are set by configuration: `STT_PROVIDER=avalai`, `STT_MODEL=scribe_v2`.
 - Switching means adding one class and changing one setting. **No app update is needed**, so users on old versions switch too.
 - Provider-specific fields, errors and model names never leave the provider class.
-- The app sends M4A (AAC, 16 kHz, mono). ElevenLabs and Setaresh both accept it. If a later provider does not, the gateway converts it.
+- The app sends M4A (AAC, 16 kHz, mono), which AvalAI accepts. If a later provider does not, the gateway converts it.
 - All providers run against the same set of recorded Persian test clips.
 
 ### The app's API contract
@@ -96,7 +97,9 @@ Android 14+ blocks starting a microphone foreground service from the background,
 - The recording contains real audio, not silence
 - The button never appears on password fields
 
-**If this fails:** build a Persian voice keyboard (IME) instead. The gateway and recording code still apply.
+**Result (17 December 2026):** passed on a Motorola Edge 20 Pro, Android 13. Recording directly inside the accessibility service works over other apps, and text went in through the accessibility input method API every time. **Still open:** Android 14 or later, and a Xiaomi or Samsung. Check these before the private beta.
+
+**If it fails there:** build a Persian voice keyboard (IME) instead. The gateway and recording code still apply.
 
 ---
 
@@ -106,10 +109,11 @@ The full loop with real speech recognition, used daily by you and a few friends.
 
 **Gateway**
 - `POST /v1/transcribe` with the `TranscriptionProvider` interface
-- `ElevenLabsProvider`, with the language fixed to Persian
+- `AvalAiProvider`: `POST https://api.avalai.ir/v1/audio/transcriptions` (OpenAI-compatible multipart, fields `file` and `model`), reading `text` from the reply
+- Log the audio seconds used by each token, as the base for billing later
 - `FakeProvider` for tests and offline work
 - One access token per tester, plus limits on clip length and daily use
-- API keys kept in server environment variables, never in the app
+- The API key is read from a local `.env` file that git ignores, never stored in the app
 - No audio or transcript text in logs or storage
 
 **App**
@@ -127,8 +131,10 @@ The full loop with real speech recognition, used daily by you and a few friends.
 **Deliberately left out:** accounts, payments, history, settings, live transcription.
 
 **Notes**
-- ElevenLabs may not be reachable directly from Iran. Host this gateway outside Iran, and confirm early that it is reachable from Iranian networks without a VPN.
-- ElevenLabs' free plan is reported to exclude commercial use. Use it for development and private testing only.
+- **No server is needed for development.** The gateway runs on the developer's Mac, and `adb reverse tcp:8080 tcp:8080` lets the phone reach it over USB. Cleartext traffic to localhost is allowed in debug builds only.
+- Friends can only test once the gateway is on a small server inside Iran, with a domain and HTTPS.
+- AvalAI's sign-up credit (up to 200,000 toman) lasts 7 days.
+- First test, one 10-second clip of casual Persian with English words: `scribe_v2` got every word right in 1.4 s. `groq.whisper-large-v3-turbo` took 0.8 s with two wrong words and no punctuation, at about a fifth of the price. `gpt-transcribe` is documented but was rejected by the endpoint.
 
 ---
 
@@ -155,31 +161,31 @@ The full loop with real speech recognition, used daily by you and a few friends.
 
 ---
 
-## Phase 3: Choose the launch provider
+## Phase 3: Confirm provider, quality and cost
 
-Pay for a Setaresh plan only now, when the app works and real test audio exists.
+`scribe_v2` was chosen from a single clip. Confirm it on real speech before charging anyone.
 
 **Build**
-- `SetareshProvider`
-- A benchmark script that runs the same clips through every provider
+- A benchmark script that runs the same clips through several models
 - 50 to 100 clips recorded with consent: casual speech, accents, noise, and English words inside Persian sentences
 - Persian cleanup in the gateway: correct ی and ک, half-spaces, punctuation and digits
-- Automatic fallback to a second provider when the first fails, if the cost is acceptable
+- Automatic fallback to a second model when the first fails
+- Decide whether Whisper is good enough for a free or cheaper tier
 
 **Compare:** word error rate, how many edits the text needs, response time, and cost per minute.
 
-**Ask Setaresh in writing**
-- Is use inside a consumer app allowed? Their terms prohibit redistributing the service.
-- Do unused credits carry over to the next month?
-- Is there volume pricing?
-- What are the maximum file size and length?
+**Check with AvalAI**
+- Is use inside a paid consumer app allowed?
+- What are the rate limits at each account level, and is there volume pricing?
+
+**Known weakness:** AvalAI forwards audio to models outside Iran. An international internet outage would probably stop the service, and the privacy policy must say where audio goes. Avanegar is the domestic fallback to evaluate; its API page returned a 403 error from outside Iran.
+
+**Already ruled out:** Setaresh and IoType.
 
 **Exit criteria**
-- Provider chosen from measured results
-- Production runs on it through the configuration change alone
+- Model confirmed from measured results
+- Fallback tested by switching the configuration
 - Cost per active user is known
-
-**Fallback candidates:** Avanegar, IoType.
 
 ---
 
@@ -187,18 +193,23 @@ Pay for a Setaresh plan only now, when the app works and real test audio exists.
 
 **Build**
 - Sign-in, and tokens issued per user in place of tester tokens
-- Free quota, then a paid subscription through Bazaar in-app billing, verified on the server
-- Server-side usage tracking and a spending cap
-- Remaining minutes shown in the app
+- **Prepaid balance:** each user tops up their own account and dictation is charged by audio seconds
+  - Top-up packs sold through Bazaar in-app billing and verified on the server before credit is added
+  - A ledger on the server records every top-up, charge and refund; the balance is the sum of its entries
+  - Each purchase is credited once only, and failed dictations are not charged
+  - Balance, usage history and a low-balance warning in the app
+- A free starting credit for new users
+- Read Bazaar's payment rules before choosing between its billing and an outside gateway
+- Daily limit per user and a total spending cap
 - Privacy policy, a clear accessibility disclosure, and data deletion
 - Store listing, screenshots and a short demo video
 - Gateway monitoring and alerts
 
-**Pricing input:** at Setaresh's listed rates (general model, about 540 toman per minute), someone dictating 5 minutes a day costs about 81,000 toman a month. Set the free quota and price from the usage measured in Phases 2 and 3.
+**Pricing input:** `scribe_v2` costs $0.000062 per second, about 1,100 toman a minute at 293,500 toman to the dollar. Someone dictating 5 minutes a day costs about 165,000 toman a month. The cost follows the dollar, so prices must be easy to change on the server.
 
 **Exit criteria**
 - Approved and live on Bazaar
-- Purchase, renewal and expiry tested end to end
+- Top-up, charging, refund and an interrupted purchase tested end to end
 - Average revenue per paying user exceeds their STT cost
 
 ---
@@ -226,14 +237,15 @@ Pick by user demand, one at a time. Suggested order:
 | Some apps reject inserted text | Phase 0 | Four insertion methods, ending with copy |
 | Phone makers kill the service | Phase 2 | Brand-specific setup guidance and status detection |
 | Bazaar rejects accessibility use | Phase 2 | Ask early; keyboard version as fallback |
-| Setaresh quality is not good enough | Phase 3 | Benchmark first; other providers fit the same interface |
-| STT cost exceeds revenue | Phase 3 | Quotas, spending cap, cheaper model |
+| AvalAI stops working or international internet is cut | Any time | Other providers fit the same interface; evaluate a domestic one |
+| STT cost exceeds revenue, or the dollar rises | Phase 3 | Prepaid balance, spending cap, cheaper model |
 
 ## Needed before starting
 
-**Phase 0**
-- An Android phone with USB debugging, ideally Android 14 or later, plus a second brand
-
 **Phase 1**
-- An ElevenLabs account and API key
-- A small server outside Iran, with a domain and HTTPS
+- An AvalAI API key, placed by the developer in the gateway's `.env` on the Mac
+- JDK 17 or later on the Mac
+
+**Before sharing with friends**
+- A small server inside Iran, with a domain and HTTPS
+- A phone with Android 14 or later, ideally a Xiaomi or Samsung
